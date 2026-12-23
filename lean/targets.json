@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "eb2a310b9ba1da529274be903ecc27a726edb94ac8389a5661882475df2954ab",
-      "source": {
-        "revision": "c231b12aef6d3d234b97b29f19f75c1976fd4089",
-        "path": "README.md",
-        "sha256": "4566ea9dd0c7b324ec6751e9448cad9bdfbbb8c1e089d3316e0b3fc4469e08a2",
-        "authors": [
-          "Dmytro Inosov"
-        ],
-        "locator": "OEIS A401614, revision fourteen, lines four through nine. The formula for successive minima, read at positive indices in view of the first difference.",
-        "prior_credit": "Dmytro Inosov proposed the inequality. We follow Sudharsan Rajendiran in stating its positive range. Danila Sukharev proved the first ten cases. Malcolm McBratney reported further finite checks."
-      },
       "reading": {
         "en": {
           "statement": "Place $n$ buildings at positions $1,\\ldots,n$ with nonnegative integer heights $h_1,\\ldots,h_n$. Buildings at $i<j$ see each other when every rooftop $(k,h_k)$ with $i<k<j$ lies on or below the segment joining $(i,h_i)$ and $(j,h_j)$. A skyline is valid if each building sees exactly as many other buildings, counting both sides together, as its own height. Let $a(n)$ be the minimum of $\\sum_{i=1}^n h_i$ over valid skylines.\n\nIs $a(n+1)\\ge a(n)+2$ for every $n\\ge 1$?\n\nThe printed conjecture gives no starting index. The table starts with $a(0)=a(1)=0$, so the question here begins at $n=1$.",
@@ -35,7 +23,43 @@
           "title": "天际线的最小总高度每次是否至少增加二？",
           "value": "这道题比较相邻规模的最优总高度。按镜像等价统计最优方案，或只按左侧可见的楼选择新楼高度，都不能直接回答这个问题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first difference at zero vanishes. The stated positive range is an explicit interpretation supported by the table and the cited external statement. The two minimizing rows need not agree in any position.",
+        "correspondence": {
+          "conclusion": "The larger minimum exceeds the smaller by at least two.",
+          "correspondence": "The Lean positions start at zero. Only differences occur in the line test. With endpoints ordered, all three natural subtractions are nonnegative. Multiplication by the positive horizontal distance gives the weak inequality. The two orientations count all distinct visible neighbours exactly once. A minimum requires an attaining valid skyline and a lower bound for every valid skyline of that size. The first difference at zero vanishes. The stated positive range is an explicit interpretation supported by the table and the cited external statement. The two minimizing rows need not agree in any position.",
+          "definitions": "Buildings are equally spaced. Collinear rooftops permit visibility. A building never counts itself. The positions are fixed and all heights can be chosen anew at each size.",
+          "hypotheses": "The smaller size is a positive integer. Each of the two totals is an attained minimum at its own size.",
+          "reviewer": "site-review-nSp0tfKZzC0nZbQS3E3Ck-UXqr5uQY-Ggz1B1ZQ7p-U",
+          "scope": "The first difference at zero vanishes. The stated positive range is an explicit interpretation supported by the table and the cited external statement. The two minimizing rows need not agree in any position.",
+          "source_statement": "Place $n$ buildings at positions $1,\\ldots,n$ with nonnegative integer heights $h_1,\\ldots,h_n$. Buildings at $i<j$ see each other when every rooftop $(k,h_k)$ with $i<k<j$ lies on or below the segment joining $(i,h_i)$ and $(j,h_j)$. A skyline is valid if each building sees exactly as many other buildings, counting both sides together, as its own height. Let $a(n)$ be the minimum of $\\sum_{i=1}^n h_i$ over valid skylines.\n\nIs $a(n+1)\\ge a(n)+2$ for every $n\\ge 1$?\n\nThe printed conjecture gives no starting index. The table starts with $a(0)=a(1)=0$, so the question here begins at $n=1$."
+        },
+        "dependencies": "Natural numbers, finite index types, ordered positions, cardinalities, finite sums and list indices.",
+        "domains": "Buildings are equally spaced. Collinear rooftops permit visibility. A building never counts itself. The positions are fixed and all heights can be chosen anew at each size.",
+        "evidence": {
+          "audit_sha256": "0b360de9ac52136fccfd2590fada243fd64823dba2f54891b693e4a47b623de7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "774b0650b2993d796461823e3bfee1cf9cdcee4c272723b7d8a34d2f4275aee8"
+        },
+        "nonvacuity": "Equal heights of one less than the number of buildings give a valid skyline for every positive size, as in the cited theorem on constant heights. The empty skyline has sum zero. Each height is bounded by the number of other buildings.",
+        "preparer": "site-publication-c231b12aef6d3d234b97b29f19f75c1976fd4089",
+        "reviewer": "site-review-nSp0tfKZzC0nZbQS3E3Ck-UXqr5uQY-Ggz1B1ZQ7p-U",
+        "source_sha256": "4566ea9dd0c7b324ec6751e9448cad9bdfbbb8c1e089d3316e0b3fc4469e08a2",
+        "target_digest": "eb2a310b9ba1da529274be903ecc27a726edb94ac8389a5661882475df2954ab"
+      },
+      "source": {
+        "authors": [
+          "Dmytro Inosov"
+        ],
+        "locator": "OEIS A401614, revision fourteen, lines four through nine. The formula for successive minima, read at positive indices in view of the first difference.",
+        "path": "README.md",
+        "prior_credit": "Dmytro Inosov proposed the inequality. We follow Sudharsan Rajendiran in stating its positive range. Danila Sukharev proved the first ten cases. Malcolm McBratney reported further finite checks.",
+        "revision": "c231b12aef6d3d234b97b29f19f75c1976fd4089",
+        "sha256": "4566ea9dd0c7b324ec6751e9448cad9bdfbbb8c1e089d3316e0b3fc4469e08a2"
+      },
+      "state": "ready",
+      "target_digest": "eb2a310b9ba1da529274be903ecc27a726edb94ac8389a5661882475df2954ab"
     }
   }
 }
