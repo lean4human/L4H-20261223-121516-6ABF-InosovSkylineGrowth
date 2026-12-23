@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-121516-6ABF-InosovSkylineGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "eb2a310b9ba1da529274be903ecc27a726edb94ac8389a5661882475df2954ab",
+      "source": {
+        "revision": "c231b12aef6d3d234b97b29f19f75c1976fd4089",
+        "path": "README.md",
+        "sha256": "4566ea9dd0c7b324ec6751e9448cad9bdfbbb8c1e089d3316e0b3fc4469e08a2",
+        "authors": [
+          "Dmytro Inosov"
+        ],
+        "locator": "OEIS A401614, revision fourteen, lines four through nine. The formula for successive minima, read at positive indices in view of the first difference.",
+        "prior_credit": "Dmytro Inosov proposed the inequality. We follow Sudharsan Rajendiran in stating its positive range. Danila Sukharev proved the first ten cases. Malcolm McBratney reported further finite checks."
+      },
+      "reading": {
+        "en": {
+          "statement": "Place $n$ buildings at positions $1,\\ldots,n$ with nonnegative integer heights $h_1,\\ldots,h_n$. Buildings at $i<j$ see each other when every rooftop $(k,h_k)$ with $i<k<j$ lies on or below the segment joining $(i,h_i)$ and $(j,h_j)$. A skyline is valid if each building sees exactly as many other buildings, counting both sides together, as its own height. Let $a(n)$ be the minimum of $\\sum_{i=1}^n h_i$ over valid skylines.\n\nIs $a(n+1)\\ge a(n)+2$ for every $n\\ge 1$?\n\nThe printed conjecture gives no starting index. The table starts with $a(0)=a(1)=0$, so the question here begins at $n=1$.",
+          "title": "Does the minimum total height of a skyline increase by at least two?",
+          "value": "The question compares optimal totals at consecutive sizes. It remains distinct from counting minimizers up to reflection or choosing a height based only on earlier buildings."
+        },
+        "zh": {
+          "statement": "在位置 $1,\\ldots,n$ 各放一栋楼，高度 $h_1,\\ldots,h_n$ 均为非负整数。对于 $i<j$，若每个满足 $i<k<j$ 的楼顶 $(k,h_k)$ 都在线段 $(i,h_i)(j,h_j)$ 上或下方，就称这两栋楼互相可见。若每栋楼向左和向右总共能看见的其他楼的栋数恰好等于自身高度，就称这排楼构成合格的天际线。记所有合格天际线中总高度 $\\sum_{i=1}^n h_i$ 的最小值为 $a(n)$。\n\n是否对每个 $n\\ge 1$ 都有 $a(n+1)\\ge a(n)+2$？\n\n原猜想未注明起始下标。数表给出 $a(0)=a(1)=0$，因此这里从 $n=1$ 开始问。",
+          "title": "天际线的最小总高度每次是否至少增加二？",
+          "value": "这道题比较相邻规模的最优总高度。按镜像等价统计最优方案，或只按左侧可见的楼选择新楼高度，都不能直接回答这个问题。"
+        }
+      }
+    }
+  }
 }
