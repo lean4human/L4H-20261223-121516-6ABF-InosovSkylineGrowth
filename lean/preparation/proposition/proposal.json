@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "nonnegative integer building heights",
+      "id": "heights",
+      "lean_fragment": "h : Fin n → ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "i < k < j",
+      "id": "order",
+      "lean_fragment": "i < k → k < j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "on or below the straight line",
+      "id": "weak",
+      "lean_fragment": "(j.val - i.val) * h k ≤ (j.val - k.val) * h i + (k.val - i.val) * h j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "to its left and right",
+      "id": "sides",
+      "lean_fragment": "inosovLine h i j ∨ inosovLine h j i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sees exactly h_i other buildings",
+      "id": "degree",
+      "lean_fragment": "h i = Nat.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "total height",
+      "id": "attained",
+      "lean_fragment": "∃ h : Fin n → ℕ, inosovValid h ∧ (∑ i, h i) = m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "minimal total height",
+      "id": "minimum",
+      "lean_fragment": "∀ h : Fin n → ℕ, inosovValid h → m ≤ ∑ i, h i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first terms in a(n+1)-a(n) are 0, 2",
+      "id": "domain",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n+1)",
+      "id": "successor",
+      "lean_fragment": "inosovMinimum (n + 1) b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n+1) >= a(n)+2",
+      "id": "growth",
+      "lean_fragment": "inosovMinimum n a → inosovMinimum (n + 1) b → a + 2 ≤ b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c231b12aef6d3d234b97b29f19f75c1976fd4089",
+  "reading": {
+    "en": {
+      "contribution": "The question compares optimal totals at consecutive sizes. It remains distinct from counting minimizers up to reflection or choosing a height based only on earlier buildings.",
+      "credit": "Dmytro Inosov proposed the inequality. We follow Sudharsan Rajendiran in stating its positive range. Danila Sukharev proved the first ten cases. Malcolm McBratney reported further finite checks.",
+      "motivation": "A longer row can change every sightline and can be optimized from scratch. How much extra height is unavoidable?",
+      "statement": "Place $n$ buildings at positions $1,\\ldots,n$ with nonnegative integer heights $h_1,\\ldots,h_n$. Buildings at $i<j$ see each other when every rooftop $(k,h_k)$ with $i<k<j$ lies on or below the segment joining $(i,h_i)$ and $(j,h_j)$. A skyline is valid if each building sees exactly as many other buildings, counting both sides together, as its own height. Let $a(n)$ be the minimum of $\\sum_{i=1}^n h_i$ over valid skylines.\n\nIs $a(n+1)\\ge a(n)+2$ for every $n\\ge 1$?\n\nThe printed conjecture gives no starting index. The table starts with $a(0)=a(1)=0$, so the question here begins at $n=1$.",
+      "title": "Does the minimum total height of a skyline increase by at least two?"
+    },
+    "zh": {
+      "contribution": "这道题比较相邻规模的最优总高度。按镜像等价统计最优方案，或只按左侧可见的楼选择新楼高度，都不能直接回答这个问题。",
+      "credit": "Dmytro Inosov 提出这一猜想。这里沿用 Sudharsan Rajendiran 对正下标范围的说明。Danila Sukharev 证明了前十个正下标情形。Malcolm McBratney 报告了另外的有限检验。",
+      "motivation": "加一栋楼后可以重新安排所有楼的高度，原来的视线也会改变。无论如何安排，至少要多花多少高度？",
+      "statement": "在位置 $1,\\ldots,n$ 各放一栋楼，高度 $h_1,\\ldots,h_n$ 均为非负整数。对于 $i<j$，若每个满足 $i<k<j$ 的楼顶 $(k,h_k)$ 都在线段 $(i,h_i)(j,h_j)$ 上或下方，就称这两栋楼互相可见。若每栋楼向左和向右总共能看见的其他楼的栋数恰好等于自身高度，就称这排楼构成合格的天际线。记所有合格天际线中总高度 $\\sum_{i=1}^n h_i$ 的最小值为 $a(n)$。\n\n是否对每个 $n\\ge 1$ 都有 $a(n+1)\\ge a(n)+2$？\n\n原猜想未注明起始下标。数表给出 $a(0)=a(1)=0$，因此这里从 $n=1$ 开始问。",
+      "title": "天际线的最小总高度每次是否至少增加二？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-121516-6ABF-InosovSkylineGrowth",
+  "review_scope": {
+    "boundary_cases": "The first difference at zero vanishes. The stated positive range is an explicit interpretation supported by the table and the cited external statement. The two minimizing rows need not agree in any position.",
+    "correspondence": {
+      "conclusion": "The larger minimum exceeds the smaller by at least two.",
+      "correspondence": "The Lean positions start at zero. Only differences occur in the line test. With endpoints ordered, all three natural subtractions are nonnegative. Multiplication by the positive horizontal distance gives the weak inequality. The two orientations count all distinct visible neighbours exactly once. A minimum requires an attaining valid skyline and a lower bound for every valid skyline of that size. The first difference at zero vanishes. The stated positive range is an explicit interpretation supported by the table and the cited external statement. The two minimizing rows need not agree in any position.",
+      "definitions": "Buildings are equally spaced. Collinear rooftops permit visibility. A building never counts itself. The positions are fixed and all heights can be chosen anew at each size.",
+      "hypotheses": "The smaller size is a positive integer. Each of the two totals is an attained minimum at its own size.",
+      "reviewer": "site-review-nSp0tfKZzC0nZbQS3E3Ck-UXqr5uQY-Ggz1B1ZQ7p-U",
+      "scope": "The first difference at zero vanishes. The stated positive range is an explicit interpretation supported by the table and the cited external statement. The two minimizing rows need not agree in any position.",
+      "source_statement": "Place $n$ buildings at positions $1,\\ldots,n$ with nonnegative integer heights $h_1,\\ldots,h_n$. Buildings at $i<j$ see each other when every rooftop $(k,h_k)$ with $i<k<j$ lies on or below the segment joining $(i,h_i)$ and $(j,h_j)$. A skyline is valid if each building sees exactly as many other buildings, counting both sides together, as its own height. Let $a(n)$ be the minimum of $\\sum_{i=1}^n h_i$ over valid skylines.\n\nIs $a(n+1)\\ge a(n)+2$ for every $n\\ge 1$?\n\nThe printed conjecture gives no starting index. The table starts with $a(0)=a(1)=0$, so the question here begins at $n=1$."
+    },
+    "dependencies": "Natural numbers, finite index types, ordered positions, cardinalities, finite sums and list indices.",
+    "domains": "Buildings are equally spaced. Collinear rooftops permit visibility. A building never counts itself. The positions are fixed and all heights can be chosen anew at each size.",
+    "nonvacuity": "Equal heights of one less than the number of buildings give a valid skyline for every positive size, as in the cited theorem on constant heights. The empty skyline has sum zero. Each height is bounded by the number of other buildings.",
+    "preparer": "site-publication-c231b12aef6d3d234b97b29f19f75c1976fd4089",
+    "reviewer": "site-review-nSp0tfKZzC0nZbQS3E3Ck-UXqr5uQY-Ggz1B1ZQ7p-U",
+    "source_sha256": "4566ea9dd0c7b324ec6751e9448cad9bdfbbb8c1e089d3316e0b3fc4469e08a2",
+    "target_digest": "eb2a310b9ba1da529274be903ecc27a726edb94ac8389a5661882475df2954ab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmytro Inosov"
+    ],
+    "locator": "OEIS A401614, revision fourteen, lines four through nine. The formula for successive minima, read at positive indices in view of the first difference.",
+    "path": "README.md",
+    "prior_credit": "Dmytro Inosov proposed the inequality. We follow Sudharsan Rajendiran in stating its positive range. Danila Sukharev proved the first ten cases. Malcolm McBratney reported further finite checks.",
+    "revision": "c231b12aef6d3d234b97b29f19f75c1976fd4089",
+    "sha256": "4566ea9dd0c7b324ec6751e9448cad9bdfbbb8c1e089d3316e0b3fc4469e08a2"
+  },
+  "source_digest": "4566ea9dd0c7b324ec6751e9448cad9bdfbbb8c1e089d3316e0b3fc4469e08a2",
+  "sources": {
+    "README.md": {
+      "sha256": "4566ea9dd0c7b324ec6751e9448cad9bdfbbb8c1e089d3316e0b3fc4469e08a2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\ndef inosovLine {n : ℕ} (h : Fin n → ℕ) (i j : Fin n) : Prop :=\n  i < j ∧ ∀ k : Fin n, i < k → k < j →\n    (j.val - i.val) * h k ≤ (j.val - k.val) * h i + (k.val - i.val) * h j\n\ndef inosovValid {n : ℕ} (h : Fin n → ℕ) : Prop :=\n  ∀ i : Fin n, h i = Nat.card {j : Fin n // inosovLine h i j ∨ inosovLine h j i}\n\ndef inosovMinimum (n m : ℕ) : Prop :=\n  (∃ h : Fin n → ℕ, inosovValid h ∧ (∑ i, h i) = m) ∧\n  ∀ h : Fin n → ℕ, inosovValid h → m ≤ ∑ i, h i\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ a b : ℕ,\n    inosovMinimum n a → inosovMinimum (n + 1) b → a + 2 ≤ b\n",
+    "state": "preparing",
+    "target_digest": "eb2a310b9ba1da529274be903ecc27a726edb94ac8389a5661882475df2954ab"
+  },
+  "target_id": "proposition"
+}
