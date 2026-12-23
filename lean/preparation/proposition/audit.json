@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At size zero the function is empty, and at size one height zero is allowed.",
+      "clause": "heights",
+      "conclusion": "This gives an ordered row with nonnegative heights. This agrees with the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception.",
+      "definitions": "This gives an ordered row with nonnegative heights.",
+      "dependencies": "This gives an ordered row with nonnegative heights. The check uses natural cardinality or the segment inequality from the fixed edition.",
+      "hypotheses": "Each skyline is quantified over functions from Fin n to the natural numbers. The heights take nonnegative integer values in the ordered skyline.",
+      "nonvacuity": "At size zero the function is empty, and at size one height zero is allowed. The check uses the defined visibility relation.",
+      "quantifiers": "Each skyline is quantified over functions from Fin n to the natural numbers.",
+      "scope_and_credit": "This clause matches the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception. The source definition and question are credited to Dmytro Inosov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An adjacent pair has no intermediate rooftop and always sees each other.",
+      "clause": "order",
+      "conclusion": "Both strict comparisons select exactly the roofs strictly between the endpoints. This agrees with the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception.",
+      "definitions": "Both strict comparisons select exactly the roofs strictly between the endpoints.",
+      "dependencies": "Both strict comparisons select exactly the roofs strictly between the endpoints. The check uses natural cardinality or the segment inequality from the fixed edition.",
+      "hypotheses": "The line test quantifies over every intermediate roof for each ordered endpoint pair. The heights take nonnegative integer values in the ordered skyline.",
+      "nonvacuity": "An adjacent pair has no intermediate rooftop and always sees each other. The check uses the defined visibility relation.",
+      "quantifiers": "The line test quantifies over every intermediate roof for each ordered endpoint pair.",
+      "scope_and_credit": "This clause matches the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception. The source definition and question are credited to Dmytro Inosov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant row has equality at every intermediate rooftop and all pairs see each other.",
+      "clause": "weak",
+      "conclusion": "Multiplying by j minus i gives the correct weak convex-combination inequality. This agrees with the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception.",
+      "definitions": "Multiplying by j minus i gives the correct weak convex-combination inequality.",
+      "dependencies": "Multiplying by j minus i gives the correct weak convex-combination inequality. The check uses natural cardinality or the segment inequality from the fixed edition.",
+      "hypotheses": "The inequality applies whenever i is less than k and k is less than j. The heights take nonnegative integer values in the ordered skyline.",
+      "nonvacuity": "A constant row has equality at every intermediate rooftop and all pairs see each other. The check uses the defined visibility relation.",
+      "quantifiers": "The inequality applies whenever i is less than k and k is less than j.",
+      "scope_and_credit": "This clause matches the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception. The source definition and question are credited to Dmytro Inosov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a row with three equal heights, the center sees both the left and right roofs.",
+      "clause": "sides",
+      "conclusion": "The disjunction makes the relation symmetric and excludes the same position. This agrees with the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception.",
+      "definitions": "The disjunction makes the relation symmetric and excludes the same position.",
+      "dependencies": "The disjunction makes the relation symmetric and excludes the same position. The check uses natural cardinality or the segment inequality from the fixed edition.",
+      "hypotheses": "The count includes each other position satisfying either endpoint orientation. The heights take nonnegative integer values in the ordered skyline.",
+      "nonvacuity": "In a row with three equal heights, the center sees both the left and right roofs. The check uses the defined visibility relation.",
+      "quantifiers": "The count includes each other position satisfying either endpoint orientation.",
+      "scope_and_credit": "This clause matches the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception. The source definition and question are credited to Dmytro Inosov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four-building example has degree sequence one, two, two, one.",
+      "clause": "degree",
+      "conclusion": "The natural cardinality of the visible subtype must equal the rooftop height. This agrees with the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception.",
+      "definitions": "The natural cardinality of the visible subtype must equal the rooftop height.",
+      "dependencies": "The natural cardinality of the visible subtype must equal the rooftop height. The check uses natural cardinality or the segment inequality from the fixed edition.",
+      "hypotheses": "Each position independently satisfies a degree equality in the valid row. The heights take nonnegative integer values in the ordered skyline.",
+      "nonvacuity": "The four-building example has degree sequence one, two, two, one. The check uses the defined visibility relation.",
+      "quantifiers": "Each position independently satisfies a degree equality in the valid row.",
+      "scope_and_credit": "This clause matches the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception. The source definition and question are credited to Dmytro Inosov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant row of height n minus one guarantees that the set of totals is nonempty.",
+      "clause": "attained",
+      "conclusion": "Equality of the sum binds the value to a witness rather than just a proposed lower bound. This agrees with the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception.",
+      "definitions": "Equality of the sum binds the value to a witness rather than just a proposed lower bound.",
+      "dependencies": "Equality of the sum binds the value to a witness rather than just a proposed lower bound. The check uses natural cardinality or the segment inequality from the fixed edition.",
+      "hypotheses": "Existential quantification supplies a skyline attaining the named total at each size. The heights take nonnegative integer values in the ordered skyline.",
+      "nonvacuity": "A constant row of height n minus one guarantees that the set of totals is nonempty. The check uses the defined visibility relation.",
+      "quantifiers": "Existential quantification supplies a skyline attaining the named total at each size.",
+      "scope_and_credit": "This clause matches the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception. The source definition and question are credited to Dmytro Inosov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For four roofs the three consecutive pairs force total height at least six.",
+      "clause": "minimum",
+      "conclusion": "It gives the opposite inequality needed together with attainment to establish the minimum. This agrees with the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception.",
+      "definitions": "It gives the opposite inequality needed together with attainment to establish the minimum.",
+      "dependencies": "It gives the opposite inequality needed together with attainment to establish the minimum. The check uses natural cardinality or the segment inequality from the fixed edition.",
+      "hypotheses": "The comparison ranges over every valid skyline of the fixed size. The heights take nonnegative integer values in the ordered skyline.",
+      "nonvacuity": "For four roofs the three consecutive pairs force total height at least six. The check uses the defined visibility relation.",
+      "quantifiers": "The comparison ranges over every valid skyline of the fixed size.",
+      "scope_and_credit": "This clause matches the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception. The source definition and question are credited to Dmytro Inosov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero the conjectural difference would be zero, while at size one it is two.",
+      "clause": "domain",
+      "conclusion": "The starting bound resolves the exceptional first transition in the source table. This agrees with the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception.",
+      "definitions": "The starting bound resolves the exceptional first transition in the source table.",
+      "dependencies": "The starting bound resolves the exceptional first transition in the source table. The check uses natural cardinality or the segment inequality from the fixed edition.",
+      "hypotheses": "The growth statement quantifies over all natural n at least one. The heights take nonnegative integer values in the ordered skyline.",
+      "nonvacuity": "At size zero the conjectural difference would be zero, while at size one it is two. The check uses the defined visibility relation.",
+      "quantifiers": "The growth statement quantifies over all natural n at least one.",
+      "scope_and_credit": "This clause matches the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception. The source definition and question are credited to Dmytro Inosov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the two binding sizes are one building and two buildings.",
+      "clause": "successor",
+      "conclusion": "The two minimum predicates bind each value to its own lower bound and attaining witness. This agrees with the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception.",
+      "definitions": "The two minimum predicates bind each value to its own lower bound and attaining witness.",
+      "dependencies": "The two minimum predicates bind each value to its own lower bound and attaining witness. The check uses natural cardinality or the segment inequality from the fixed edition.",
+      "hypotheses": "The quantified successor minimum concerns exactly the size n plus one. The heights take nonnegative integer values in the ordered skyline.",
+      "nonvacuity": "At size one the two binding sizes are one building and two buildings. The check uses the defined visibility relation.",
+      "quantifiers": "The quantified successor minimum concerns exactly the size n plus one.",
+      "scope_and_credit": "This clause matches the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception. The source definition and question are credited to Dmytro Inosov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first retained transition is the sharp increase from zero to two.",
+      "clause": "growth",
+      "conclusion": "The lower increment is exactly two and there is no restriction on the two witnesses. This agrees with the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception.",
+      "definitions": "The lower increment is exactly two and there is no restriction on the two witnesses.",
+      "dependencies": "The lower increment is exactly two and there is no restriction on the two witnesses. The check uses natural cardinality or the segment inequality from the fixed edition.",
+      "hypotheses": "For each positive n the comparison is between its minimum and the next minimum. The heights take nonnegative integer values in the ordered skyline.",
+      "nonvacuity": "The first retained transition is the sharp increase from zero to two. The check uses the defined visibility relation.",
+      "quantifiers": "For each positive n the comparison is between its minimum and the next minimum.",
+      "scope_and_credit": "This clause matches the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception. The source definition and question are credited to Dmytro Inosov.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "774b0650b2993d796461823e3bfee1cf9cdcee4c272723b7d8a34d2f4275aee8",
+  "repository": "lean4human/L4H-20261223-121516-6ABF-InosovSkylineGrowth",
+  "reviewer_operation": "site-review-nSp0tfKZzC0nZbQS3E3Ck-UXqr5uQY-Ggz1B1ZQ7p-U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the growth conjecture in OEIS A401614 line 9 after the adjacent definitions and tabulated exception. The clauses retain the nonnegative ordered heights, the weak line test, the degree equality, and both directions needed to bind a minimum. The unrestricted source formula omits a lower index. The submitted English, Chinese and Lean consistently start at one and explain why: both the empty and single-building rows have minimum zero. The first retained inequality is sharp, since the required two-building heights are one and one. The exact Lean definition requires both minimum witnesses and their universal lower bounds. The known Lean result covers n from one through ten, which does not decide the universally quantified proposition. https://github.com/ddanila/lefttosolve/blob/b8403191ea5b59377667c031b4cd81b3023b48d2/problems/a401614/Budget.lean#L616-L626",
+  "source_digest": "4566ea9dd0c7b324ec6751e9448cad9bdfbbb8c1e089d3316e0b3fc4469e08a2",
+  "target_id": "proposition"
+}
